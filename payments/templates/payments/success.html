@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Successful</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'payments/css/style.css' %}">
+</head>
+<body>
+    <div class="container success-page">
+        <div class="success-icon">✓</div>
+        <h1>Payment Successful!</h1>
+        <p>Thank you for your purchase.</p>
+        <a href="{% url 'home' %}" class="btn">Return to Products</a>
+    </div>
+</body>
+</html>

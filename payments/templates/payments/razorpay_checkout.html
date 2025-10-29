@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Pay with Razorpay</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'payments/css/style.css' %}">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Checkout — {{ product.name }}</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="payment-form">
+            <h2>Amount: ₹{{ product.price }}</h2>
+            <button id="rzp-button" class="btn">Pay with Razorpay</button>
+        </div>
+    </main>
+
+    <script>
+    const options = {
+        "key": "{{ razorpay_key_id }}",
+        "amount": "{{ amount_paise }}", // in paise
+        "currency": "{{ currency }}",
+        "name": "{{ product.name }}",
+        "description": "Order #{{ order.order_id }}",
+        "order_id": "{{ razorpay_order_id }}",
+        "handler": function (response){
+            // you should verify payment on server side; for demo redirect to success
+            // send response.razorpay_payment_id and response.razorpay_signature to server via fetch/ajax
+            window.location.href = "{% url 'payment_success' %}";
+        },
+        "prefill": {
+            "name": "",
+            "email": ""
+        },
+        "theme": {
+            "color": "#3498db"
+        }
+    };
+    const rzp = new Razorpay(options);
+    document.getElementById('rzp-button').onclick = function(e){
+        rzp.open();
+        e.preventDefault();
+    }
+    </script>
+</body>
+</html>

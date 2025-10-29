@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product.name }}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'payments/css/style.css' %}">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>{{ product.name }}</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="product-card">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-detail-image">
+            {% endif %}
+            <h2>₹{{ product.price }}</h2>
+            <p>{{ product.description }}</p>
+            
+            <form class="payment-form" action="{% url 'create_payment' product.id %}" method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="payment_method">Select Payment Method:</label>
+                    <select name="payment_method" id="payment_method">
+                        <option value="stripe">Pay with Stripe</option>
+                        <option value="razorpay">Pay with Razorpay</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Proceed to Payment</button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

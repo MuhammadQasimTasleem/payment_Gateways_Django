@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Cancelled</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'payments/css/style.css' %}">
+</head>
+<body>
+    <div class="container cancel-page">
+        <div class="cancel-icon">×</div>
+        <h1>Payment Cancelled</h1>
+        <p>Your payment was not completed.</p>
+        <a href="{% url 'home' %}" class="btn">Return to Products</a>
+    </div>
+</body>
+</html>
